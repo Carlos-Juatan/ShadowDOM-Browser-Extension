@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShadowDOM Browser Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-group">
+        <img src="../icons/icon-48.png" alt="Logo" class="logo-icon">
+        <div>
+          <h1 class="title">ShadowDOM Capture</h1>
+          <span class="subtitle">Brave & Chromium • n8n Webhook</span>
+        </div>
+      </div>
+      <span class="badge-version">v1.0</span>
+    </header>
+
+    <!-- Active Tab Info -->
+    <div class="card tab-card">
+      <div class="tab-label">Página Ativa</div>
+      <div id="tabTitle" class="tab-title" title="Carregando...">Carregando página...</div>
+      <div id="tabUrl" class="tab-url" title="">...</div>
+      
+      <div class="quick-stats-row">
+        <span class="stat-pill" id="quickElementsBadge">
+          <span class="dot"></span> Elementos: <strong id="quickElementsCount">-</strong>
+        </span>
+        <span class="stat-pill" id="quickShadowBadge">
+          <span class="dot shadow-dot"></span> Shadow Roots: <strong id="quickShadowCount">-</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Action Button -->
+    <div class="action-section">
+      <button id="sendBtn" class="btn btn-primary">
+        <span class="btn-icon">⚡</span>
+        <span class="btn-text">Enviar DOM para o n8n</span>
+      </button>
+    </div>
+
+    <!-- Status Message Box -->
+    <div id="statusBox" class="status-box hidden">
+      <div class="status-header">
+        <span id="statusIcon" class="status-icon">⏳</span>
+        <span id="statusTitle" class="status-title">Processando...</span>
+      </div>
+      <p id="statusMsg" class="status-msg"></p>
+      
+      <!-- Detailed metrics on success -->
+      <div id="statusMetrics" class="status-metrics hidden">
+        <div class="metric-item">
+          <span class="metric-label">Status HTTP</span>
+          <strong id="metricStatus" class="metric-val">-</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Shadow Roots</span>
+          <strong id="metricShadowRoots" class="metric-val">-</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Tamanho HTML</span>
+          <strong id="metricSize" class="metric-val">-</strong>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Tempo</span>
+          <strong id="metricDuration" class="metric-val">-</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Settings -->
+    <details class="settings-accordion">
+      <summary class="settings-summary">
+        <span>⚙️ Configurações & Webhook</span>
+        <span class="arrow">▼</span>
+      </summary>
+
+      <div class="settings-content">
+        <div class="form-group">
+          <label for="webhookUrlInput">URL do Webhook n8n:</label>
+          <div class="input-with-button">
+            <input 
+              type="text" 
+              id="webhookUrlInput" 
+              class="form-control" 
+              placeholder="http://localhost:5678/webhook/..."
+              spellcheck="false"
+            />
+            <button id="testWebhookBtn" class="btn btn-secondary" title="Testar conexão">Testar</button>
+          </div>
+          <small class="help-text">Endpoint configurado para receber o payload POST.</small>
+        </div>
+
+        <div class="form-check">
+          <label class="toggle-container">
+            <input type="checkbox" id="includeShadowDomCheckbox" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Incluir Shadow DOM (Declarative Shadow DOM)</span>
+          </label>
+        </div>
+
+        <div class="form-check">
+          <label class="toggle-container">
+            <input type="checkbox" id="showNotificationsCheckbox" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Exibir notificação do navegador ao concluir</span>
+          </label>
+        </div>
+
+        <div class="settings-actions">
+          <button id="saveSettingsBtn" class="btn btn-outline">Salvar Configurações</button>
+          <button id="resetSettingsBtn" class="btn btn-ghost">Restaurar Padrão</button>
+        </div>
+      </div>
+    </details>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>ShadowDOM-Browser-Extension • Localhost n8n</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

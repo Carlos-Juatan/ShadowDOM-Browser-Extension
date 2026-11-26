@@ -1,0 +1,79 @@
+{
+  "name": "ShadowDOM Webhook Receiver",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ShadowDOM-Browser-Extension",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "webhook-shadowdom-receiver",
+      "name": "Webhook ShadowDOM"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "url",
+              "name": "page_url",
+              "value": "={{ $json.body.url }}",
+              "type": "string"
+            },
+            {
+              "id": "title",
+              "name": "page_title",
+              "value": "={{ $json.body.title }}",
+              "type": "string"
+            },
+            {
+              "id": "shadow_roots",
+              "name": "shadow_roots_count",
+              "value": "={{ $json.body.stats.shadowRootsCount }}",
+              "type": "number"
+            },
+            {
+              "id": "dom_preview",
+              "name": "dom_preview",
+              "value": "={{ $json.body.dom.slice(0, 500) + '...' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "set-extract-data",
+      "name": "Extrair Dados e Metadados"
+    }
+  ],
+  "connections": {
+    "Webhook ShadowDOM": {
+      "main": [
+        [
+          {
+            "node": "Extrair Dados e Metadados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
